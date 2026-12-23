@@ -122,7 +122,7 @@ a:hover .cover { transform: translateY(-5px); }
 .panorama svg { width: 82%; left: 9%; bottom: 5%; }
 .shopping { --cover: #ffcb4f; --print: #241926; }
 .shopping .title { font-size: 15.25cqw; }
-.shopping svg { bottom: 3%; }
+.shopping svg { width: 92%; left: 4%; bottom: 3%; }
 .reorganize { --cover: #e9e5d9; --print: #1c1b1a; }
 .reorganize .title { font-size: 15.2cqw; font-family: Georgia, serif; font-weight: 400; }
 .reorganize svg { bottom: 4%; }
