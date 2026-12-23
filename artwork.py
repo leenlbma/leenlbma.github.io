@@ -37,6 +37,13 @@ def cover_art(key):
                   'd="M12 41 100 5 188 41 100 77Z" fill="var(--cover)"/>'
                   for i in range(13)]
         return drawing("0 0 200 161", planes, 1.5)
+    if key == "shopping":
+        # A stack of offset paper bags.
+        bags = [f'<g transform="translate({i*6} {-i*4})" fill="var(--cover)">'
+                '<path d="M53 89V61a20 20 0 0 1 40 0v28" fill="none"/>'
+                '<path d="M24 66H122L130 154H16Z"/></g>'
+                for i in reversed(range(10))]
+        return drawing("0 0 200 161", bags, 2.6)
     if key == "reorganize":
         tiles = []
         for row in range(4):

@@ -55,6 +55,9 @@ GUIDES = [
     Publication("panorama", "LLM Algorithms Panorama",
                 "Twelve articles and 72 illustrated cards cover model architecture, training, inference, retrieval, and agents.",
                 "llm-panorama"),
+    Publication("shopping", "Shopping Agent",
+                "Follow one search for running shoes through eight interactive lessons on training, engineering, evaluation, and memory.",
+                "shopping-agent"),
 ]
 ESSAYS = [
     Publication("reorganize", "Reorganize",
