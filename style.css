@@ -137,7 +137,7 @@ a:hover .cover { transform: translateY(-5px); }
   grid-template-columns: repeat(3, 1fr);
   gap: clamp(1.5rem, 4vw, 4rem);
 }
-.research svg { display: block; width: 4.5rem; color: var(--accent); margin-bottom: 1rem; }
+.research svg { display: block; width: 4.5rem; height: auto; color: var(--accent); margin-bottom: 1rem; }
 .research h3 { font-size: 1.35rem; letter-spacing: -.04em; }
 .research p { margin-top: .45rem; color: var(--secondary); text-wrap: pretty; }
 .projects a {

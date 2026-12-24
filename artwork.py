@@ -8,8 +8,9 @@ ARROW = """<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fi
 stroke="currentColor" stroke-width="1.55"><path d="M3 13 L13 3 M3 3h10v10"/></svg>"""
 
 
-def drawing(viewbox, paths, weight=1):
-    return (f'<svg viewBox="{viewbox}" aria-hidden="true" fill="none" '
+def drawing(viewbox, paths, weight=1, *, size=None):
+    dimensions = f' width="{size[0]}" height="{size[1]}"' if size else ""
+    return (f'<svg viewBox="{viewbox}"{dimensions} aria-hidden="true" fill="none" '
             f'stroke="currentColor" stroke-width="{weight}">{"".join(paths)}</svg>')
 
 
@@ -38,7 +39,7 @@ def research_art(area):
                  for y in range(-54, 115, 14)]
     else:
         raise ValueError(area)
-    return drawing("0 0 72 60", lines, 1.3)
+    return drawing("0 0 72 60", lines, 1.3, size=(72, 60))
 
 
 def cover_art(key):

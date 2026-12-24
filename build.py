@@ -1,6 +1,6 @@
 """Build the public site and both biography URLs from this repository."""
 import json
-import shutil
+from hashlib import sha256
 from html import escape
 from pathlib import Path
 from typing import NamedTuple
@@ -155,7 +155,7 @@ def projects():
 {project_list(expanded=True)}"""
 
 
-def page(path, title, description, content):
+def page(path, title, description, content, stylesheet):
     links = []
     for url, label in [("/writing/", "Writing"), (TIANMU, "Research"),
                        ("/projects/", "Projects"), (GITHUB, "GitHub")]:
@@ -173,7 +173,7 @@ def page(path, title, description, content):
 <title>{escape(title + ' · Leen Ma' if path else title)}</title>
 <meta name="description" content="{escape(description)}">
 <link rel="canonical" href="{HOME + path}">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="{stylesheet}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 32'%3E%3Cpath fill='%232449ec' d='M0 3h6v20h7v6H0zM10 3h6l6 10 6-10h6v26h-6V13l-6 10-6-10v6h-6z'/%3E%3C/svg%3E">
 {metadata}
 </head>
@@ -190,6 +190,9 @@ def page(path, title, description, content):
 
 def build(bio):
     OUT.mkdir(exist_ok=True)
+    css = (ROOT / "style.css").read_bytes()
+    (OUT / "style.css").write_bytes(css)
+    stylesheet = "/style.css?v=" + sha256(css).hexdigest()[:12]
     for path in ("bio.txt", "data/bio.txt"):
         target = OUT / path
         target.parent.mkdir(exist_ok=True)
@@ -200,8 +203,8 @@ def build(bio):
         ("writing/", "Writing", "Technical guides and essays by Leen Ma on AI, design, and teamwork.", writing()),
     ]:
         (OUT / path).mkdir(exist_ok=True)
-        (OUT / path / "index.html").write_text(page(path, title, description, content), encoding="utf-8")
-    shutil.copyfile(Path(__file__).with_name("style.css"), OUT / "style.css")
+        html = page(path, title, description, content, stylesheet)
+        (OUT / path / "index.html").write_text(html, encoding="utf-8")
     (OUT / "profile.json").write_text(json.dumps(PROFILE, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     sections = [
         ("Profile", [("Biography", "Full English bio in plain text.", HOME + "bio.txt"),
