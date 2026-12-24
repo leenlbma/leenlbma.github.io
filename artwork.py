@@ -1,4 +1,4 @@
-"""Small, deterministic SVG illustrations for the site and its five covers."""
+"""Small, deterministic SVG illustrations for the personal site."""
 from math import cos, pi, sin, tau
 
 MARK = """<svg width="46" height="32" viewBox="0 0 46 32" aria-hidden="true"
@@ -24,6 +24,21 @@ def orbit():
         rings.append(f'<ellipse transform="translate({x:.1f} {y:.1f}) rotate({tilt:.1f})" '
                      f'rx="{81+17*cos(angle):.1f}" ry="{81+34*sin(angle+.3):.1f}"/>')
     return drawing("32 4 478 332", rings, .94)
+
+
+def research_art(area):
+    if area == "Omni":
+        lines = [f'<ellipse cx="36" cy="30" rx="28" ry="12" transform="rotate({angle} 36 30)"/>'
+                 for angle in range(0, 180, 15)]
+    elif area == "Agent":
+        lines = [f'<path d="M3 30 C28 30 24 {y} 46 {y} H69"/>'
+                 for y in range(6, 55, 6)]
+    elif area == "Next":
+        lines = [f'<path d="M2 30 C20 {y} 52 {60-y} 70 30"/>'
+                 for y in range(-54, 115, 14)]
+    else:
+        raise ValueError(area)
+    return drawing("0 0 72 60", lines, 1.3)
 
 
 def cover_art(key):

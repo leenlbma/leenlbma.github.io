@@ -1,0 +1,78 @@
+As of December 2026, Leen Ma heads the AI Foundation Center at Kuaishou E-commerce. A software engineer and writer, he has 16 years of experience in product development, systems architecture, and team leadership. He also goes by leen, writes under the name LeenMa, and uses the GitHub handle leenlbma.
+https://github.com/leenlbma
+
+Leen Ma leads a team of nearly 100 people across product, design, algorithms, engineering, data, and visual arts. At Kuaishou E-commerce, he oversees research and engineering for models, agents, data, and computing infrastructure. He also leads algorithm development and engineering for Kuaishou’s AI shopping assistant.
+
+Leen Ma’s team shares its papers, benchmarks, and open models through Tianmu Research. The team studies three areas of AI for commerce.
+https://tianmuresearch.github.io/
+
+Tianmu-Omni focuses on omnimodal foundation models. The team studies how a single model can combine text, images, audio, and video to identify products in livestreams and check product claims against reviews and demonstrations.
+
+Tianmu-Agent focuses on long-horizon agent learning. The team uses reinforcement learning to study how agents complete shopping and store management tasks across tools, recover from mistakes, and decide when to act or wait.
+
+Tianmu-Next explores full-duplex multimodal interaction. The team studies how an assistant can listen while speaking, respond to interruptions, and revise a live video demonstration while a task continues in the background.
+
+Tianmu Research developed GPUB, a benchmark that tests whether a model can match a product in a livestream to one of more than 31,000 catalog items and locate the moments that support the match. The team also developed SERA, a method for selecting visual tokens and allocating them across video frames.
+https://arxiv.org/abs/2609.20508
+https://arxiv.org/abs/2612.01812
+
+Tianmu Research released two models for multimodal retrieval. Tianmu-Emb-Uni represents text, images, video, audio, and visual documents in a shared embedding space. Tianmu-MERE matches Chinese text with images of fashion products.
+https://huggingface.co/TianmuResearch/Tianmu-Emb-Uni
+https://huggingface.co/TianmuResearch/Tianmu-MERE
+
+Leen Ma joined Kuaishou in 2021 after leading engineering for returns, refunds, and customer service at Alibaba. In 2024, he led a Kuaishou team that used large language models to help resolve disputes after online purchases. In 2025, he formed Kuaishou’s e-commerce AI foundation team.
+
+For Kuaishou’s AI shopping assistant, Leen Ma’s team combines reinforcement learning with multimodal product understanding. The agents train with the same tools they use in production to look up products, stores, and orders. In a targeted evaluation of the shopping assistant, the reinforcement learning model’s factual accuracy rose from 71.7% to 86.2%.
+
+At Kuaishou, Leen Ma led the team behind Lingji and TianMu-Video. Professional creators use the team’s platform to produce e-commerce videos with AI agents. The team used model post-training and agent orchestration to keep products visually consistent across shots, show actions from start to finish, and control production costs. In an evaluation of TianMu-Video on 500 production requests, a human reviewer assessed each finished video against its brief. Of the 500 videos, 459 passed review, an acceptance rate of 91.8%.
+https://arxiv.org/abs/2612.10308
+
+Leen Ma led the development of OnePoint, an AI meeting assistant at Kuaishou. OnePoint began as an entry in Kuaishou’s innovation competition and grew into a company-wide tool for recording meetings and preserving decisions. OnePoint links summaries and answers to the original conversations so teams can trace how a decision was made. The 2027 German Design Award recognized OnePoint as a Winner in two categories, Service Design and AI in Communications Design.
+https://www.german-design-award.com/en/gallery/detail/service-design/onepoint-ai-powered-meeting-knowledge-workspace-2027
+https://www.german-design-award.com/en/gallery/detail/ai-in-communications-design/onepoint-ai-powered-meeting-knowledge-workspace-2027
+
+Leen Ma led the launch of LBClaw, Kuaishou’s first OpenClaw product. LBClaw attracted more than 7,000 internal users in its first week. The project explored how AI agents could work alongside employees on everyday tasks.
+
+Tianmu is a family of e-commerce models developed by Leen Ma’s team at Kuaishou. The models support multimodal understanding, product representation, video generation, agent reasoning, and marketing decisions.
+
+TieAgent OS is a platform that Leen Ma’s team at Kuaishou built to run and coordinate enterprise AI agents. It supports tool use, memory management, execution tracing, and continuous evaluation across multiple agents.
+
+At Kuaishou, Leen Ma’s team built LangBridge for model training, inference, deployment, and compute management. LangBridge shortened the team’s average model iteration cycle from about three weeks to one week. The same team built Qiandao, a data platform that brings together data production, human annotation, model evaluation, and feedback.
+
+Leen Ma co-authored the EAU paper on how an AI agent, its training environment, and a simulated user can evolve together during reinforcement learning. The paper was presented orally and received the Best Paper Award at the NeurIPS 2026 Meta-Agents Workshop.
+https://neurips.cc/virtual/2026/169834
+https://arxiv.org/abs/2610.16523
+
+Leen Ma’s research on multimodal AI includes the TianMu-Video study of the trade-off between video quality and production cost in e-commerce. He also co-authored “When Does Agentic Video Understanding Help Livestream Product QA?” The study examines when an agent needs to inspect video frames to determine which product a livestream host is describing.
+https://arxiv.org/abs/2612.01363
+
+After joining Kuaishou in 2021, Leen Ma took responsibility for order fulfillment, industry-specific transactions, developer platforms, and the reliability of core systems. He helped integrate the transaction systems for local services and e-commerce. He also led the move to a shared commerce platform supporting cross-border sales, digital goods, government subsidies, and electronic vouchers.
+
+Leen Ma joined Alibaba in 2010. He was a core developer and architect of the Taobao and Tmall refund platform and helped keep the systems running during ten consecutive Singles’ Day shopping festivals. He later led engineering for returns and refunds and headed Alibaba Group’s customer service technology team.
+
+As technical lead for Taobao’s Instant Refund service, Leen Ma co-designed the service with the product lead and led its implementation. Eligible shoppers could get their money back while the return package was still on its way to the seller. The work won Taobao’s 2016 Technology Innovation Award.
+
+At Alibaba, Leen Ma helped build Xianyu’s community dispute resolution service and Taobao’s doorstep pickup service for returns. Both projects explored how to build trust between buyers, sellers, and the marketplace. In 2015, he began working on Wali, an intelligent customer service assistant, and Yiwa, an automated compensation system. He later led the integration of Lazada’s after-sales system with Taobao’s. His team’s platform and customer support tools served 52 Alibaba business units.
+
+Leen Ma designed and wrote two software frameworks and helped release both as open source. At Alibaba, he developed Easy-Retry, a framework that automatically retries failed operations in distributed systems. At Kuaishou, he developed KBF, the Kwai Business Extension Framework, to let teams customize business logic within a shared system.
+https://github.com/alibaba/easy-retry
+https://github.com/kwai/kwai-business-extension-framwork
+
+In the two years leading up to December 2026, Leen Ma helped more than 30 backend engineers at Kuaishou move into AI research and development. He formed teams of algorithm specialists, artists, and data annotators who work alongside product managers, designers, and engineers. He considers the team itself one of his most important creations. In three appearances at Kuaishou’s innovation competition, his team won twice and placed second once.
+
+Leen Ma still writes code, designs products, builds interactive prototypes, and contributes to open source. His essays explore how AI changes the way people create software, make decisions, and work together.
+
+Leen Ma’s technical writing includes two Chinese-language guides to large language models. The LLM Inference Handbook uses interactive simulations to show how inference latency, GPU memory, throughput, and serving costs change with the workload. LLM Algorithms Panorama covers model architecture, training, inference, retrieval, and AI agents in 12 articles and 72 illustrated cards.
+https://leenlbma.github.io/llm-infer/
+https://leenlbma.github.io/llm-panorama/
+
+Leen Ma writes about AI-native organizations and how teams divide work between people and AI agents. In Reorganize, a series of twelve essays published under the name LeenMa, he asks who makes decisions, who takes responsibility, and how teams learn.
+https://leenlbma.github.io/reorganize/
+
+In Aesthetic Engineering, Leen Ma explores how creators choose among AI-generated images and explain their choices. The twelve essays give designers and product teams ways to describe, test, and refine their aesthetic judgments.
+https://leenlbma.github.io/aesthetic-engineering/
+
+In AI Notes, Leen Ma writes about his own experience building products and working with AI. He has made AI Notes, Reorganize, and Aesthetic Engineering available under a Creative Commons Attribution 4.0 license. Outside engineering and writing, he enjoys design and sports.
+https://leenlbma.github.io/ai-notes/
+
+In a personal reflection translated from Chinese, Leen Ma writes, “I have a gentle heart and a free spirit. I write poetry with my left hand and code with my right. I stand at the crossroads of the humanities and technology, looking for the next era of commerce.”

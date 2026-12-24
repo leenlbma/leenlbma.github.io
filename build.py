@@ -1,18 +1,19 @@
-"""Build the public site using a single, already published biography."""
+"""Build the public site and both biography URLs from this repository."""
 import json
 import shutil
 from html import escape
 from pathlib import Path
 from typing import NamedTuple
-from urllib.request import urlopen
 
-from artwork import ARROW, MARK, cover_art, orbit
+from artwork import ARROW, MARK, cover_art, orbit, research_art
 
 HOME = "https://leenlbma.github.io/"
-SOURCE = HOME + "leenlbma/data/bio.txt"
 GITHUB = "https://github.com/leenlbma"
-OUT = Path(__file__).resolve().parent / "_site"
-SUMMARY = "Software engineer and writer working on AI for e-commerce."
+TIANMU = "https://tianmuresearch.github.io/"
+ROOT = Path(__file__).resolve().parent
+SOURCE = ROOT / "data" / "bio.txt"
+OUT = ROOT / "_site"
+SUMMARY = "Leen Ma is a software engineer and writer who leads the AI Foundation Center at Kuaishou E-commerce."
 PROFILE = {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -21,17 +22,17 @@ PROFILE = {
     "alternateName": ["LeenMa", "leen", "leenlbma"],
     "url": HOME,
     "description": SUMMARY,
+    "jobTitle": "Head of the AI Foundation Center",
+    "worksFor": {"@type": "Organization", "name": "Kuaishou E-commerce"},
+    "affiliation": {"@type": "Organization", "name": "Tianmu Research", "url": TIANMU},
     "sameAs": [GITHUB],
     "subjectOf": {"@type": "TextDigitalDocument", "url": HOME + "bio.txt",
                   "name": "Leen Ma’s biography", "inLanguage": "en"},
 }
 
 
-def read_bio(url):
-    with urlopen(url, timeout=25) as response:
-        if response.headers.get_content_type() != "text/plain":
-            raise ValueError("Expected a plain-text biography")
-        body = response.read()
+def read_bio(source):
+    body = source.read_bytes()
     if not body.decode("utf-8").strip():
         raise ValueError("Empty biography")
     return body
@@ -66,6 +67,11 @@ ESSAYS = [
                 "How do we choose between AI-generated images and explain our choices?", "aesthetic-engineering"),
     Publication("notes", "AI Notes",
                 "Personal essays on building software and working with AI.", "ai-notes"),
+]
+RESEARCH = [
+    ("Omni", "When a livestream host says “this one,” how does a model know which product they mean?"),
+    ("Agent", "If the shoes you chose sell out, can an agent find another pair in your size and within budget?"),
+    ("Next", "Can an assistant listen while it speaks and change a live demo when you interrupt?"),
 ]
 PROJECTS = [
     ("TianMu-Video", "Generating product videos from images and briefs.",
@@ -104,6 +110,8 @@ def project_list(*, expanded=False):
 def homepage():
     shelf = "".join(f'<li><a href="{book.url}" aria-label="Read {book.name}">'
                     f'{cover(book)}</a></li>' for book in GUIDES + ESSAYS)
+    areas = "".join(f'<li>{research_art(area)}<h3>Tianmu-{area}</h3>'
+                    f'<p>{escape(question)}</p></li>' for area, question in RESEARCH)
     return f"""<section class="hero">
 <div><h1>Leen Ma<span aria-hidden="true">.</span></h1>
 <p>Software engineer and writer. I lead the AI Foundation Center at Kuaishou E-commerce.</p>
@@ -113,6 +121,10 @@ def homepage():
 <section class="collection">
 <div class="section-head"><h2>Writing</h2><a href="/writing/">All writing {ARROW}</a></div>
 <ul class="shelf">{shelf}</ul>
+</section>
+<section class="collection" id="research" aria-labelledby="research-title">
+<div class="section-head"><h2 id="research-title">Research</h2><a href="{TIANMU}">Tianmu Research {ARROW}</a></div>
+<ul class="research">{areas}</ul>
 </section>
 <section class="collection">
 <div class="section-head"><h2>Projects</h2><a href="/projects/">All projects {ARROW}</a></div>
@@ -145,9 +157,11 @@ def projects():
 
 def page(path, title, description, content):
     links = []
-    for url, label in [("writing/", "Writing"), ("projects/", "Projects")]:
-        current = ' aria-current="page"' if path == url else ''
-        links.append(f'<a href="/{url}"{current}>{label}</a>')
+    for url, label in [("/writing/", "Writing"), (TIANMU, "Research"),
+                       ("/projects/", "Projects"), (GITHUB, "GitHub")]:
+        current = ' aria-current="page"' if "/" + path == url else ''
+        icon = " " + ARROW if url.startswith("https://") else ""
+        links.append(f'<a href="{url}"{current}>{label}{icon}</a>')
     metadata = "" if path else (
         '<link rel="alternate" type="text/plain" href="/bio.txt" title="English biography">\n'
         '<script type="application/ld+json">' + json.dumps(PROFILE, ensure_ascii=False) + '</script>')
@@ -165,7 +179,7 @@ def page(path, title, description, content):
 </head>
 <body>
 <header><a class="mark" href="/" aria-label="Leen Ma home">{MARK}</a>
-<nav aria-label="Main">{"".join(links)}<a href="{GITHUB}">GitHub {ARROW}</a></nav></header>
+<nav aria-label="Main">{"".join(links)}</nav></header>
 <main class="{'inner' if path else 'home'}">{content}</main>
 <footer><a href="/">Leen Ma</a><a href="/bio.txt">bio.txt</a><a href="/llms.txt">llms.txt</a>
 <a href="/profile.json">profile.json</a></footer>
@@ -193,6 +207,10 @@ def build(bio):
         ("Profile", [("Biography", "Full English bio in plain text.", HOME + "bio.txt"),
                      ("Person data", "Schema.org JSON-LD.", HOME + "profile.json"),
                      ("GitHub", "Public account and repositories.", GITHUB)]),
+        ("Research", [("Tianmu Research", "Leen Ma’s team at Kuaishou studies omnimodal foundation models "
+                       "(Tianmu-Omni), long-horizon agent learning (Tianmu-Agent), and full-duplex "
+                       "multimodal interaction (Tianmu-Next).", TIANMU),
+                      ("Research index", "Team papers, benchmarks, code, and open models.", TIANMU + "llms.txt")]),
         ("Projects", PROJECTS),
         ("Technical guides in Chinese", [(b.name, b.summary, b.url) for b in GUIDES]),
         ("Essays", [(b.name, b.summary, b.url) for b in ESSAYS]),
